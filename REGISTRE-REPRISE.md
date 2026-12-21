@@ -17,19 +17,13 @@ Archive OVH initiale conservée intacte.
 ## Tests
 Réussis : intégrité des images, absence de Data URI images, présence du manifest,
 des icônes et du service worker, contrôle des références des images dans le cache.
-Non réalisés : tests sur navigateur HTTPS, installation PWA, navigation, mode hors connexion,
-validation utilisateur. Ne pas publier sans ces vérifications.
+Validation utilisateur du 21 décembre 2026 : affichage, photographies, menus, installation PWA et consultation en mode avion réussis. Vérification exhaustive des liens externes et tests indépendants restant à faire.
 
 ## Prochaine étape
-Tester sur serveur HTTPS de préproduction, comparer avec OVH, vérifier les liens et
-les interactions. Préserver la version actuelle et éviter toute modification DNS avant validation.
+Identifier l'adresse historique OVH et préparer une redirection réversible vers Cloudflare. Ne pas supprimer l'ancien hébergement avant vérification.
 
 ## Prompt de reprise
-« Reprendre le livret d'accueil Jalberterie depuis le ZIP OVH V35.5 optimisé.
-Lire REGISTRE-A-FAIRE.md et REGISTRE-REPRISE.md. Les images ont été externalisées
-et le service worker adapté. Tester visuellement la PWA sur HTTPS, vérifier le mode
-hors connexion et les fonctions existantes, puis préparer la migration GitHub/OVH
-après validation. Ne pas utiliser le HTML distinct de 23,6 Mo comme source sans comparaison. »
+« Reprendre le livret Jalberterie V35.5 optimisé, publié sur https://jalberterie-livret.pages.dev/. Lire les quatre registres du dépôt didoun31770-ui/jalberterie-livret et vérifier son état. Tests PWA validés par l'utilisateur. Identifier l'URL historique OVH, préparer la redirection et le retour arrière, vérifier les liens externes et actualiser le second cerveau. »
 
 ## Organisation documentaire — décision du 21 décembre 2026
-Quatre registres à maintenir à chaque étape : `REGISTRE-FEUILLE-DE-ROUTE.md` (jalons), `REGISTRE-REPRISE.md` (continuité et prompt), `REGISTRE-IDEES.md` (suggestions non validées), `REGISTRE-A-FAIRE.md` (tâches et anomalies). Les idées ne deviennent des tâches qu'après arbitrage. Projet de déploiement confirmé : GitHub puis Cloudflare Pages, **pas** de publication directe sur OVH. Aucun déploiement ni modification DNS effectué à ce stade.
+Quatre registres à maintenir à chaque étape : `REGISTRE-FEUILLE-DE-ROUTE.md` (jalons), `REGISTRE-REPRISE.md` (continuité et prompt), `REGISTRE-IDEES.md` (suggestions non validées), `REGISTRE-A-FAIRE.md` (tâches et anomalies). Les idées ne deviennent des tâches qu'après arbitrage. Projet de déploiement confirmé : GitHub puis Cloudflare Pages, **pas** de publication directe sur OVH. Cloudflare Pages déployé et validé par l'utilisateur le 21 décembre 2026. Branche main, répertoire de sortie livret, aucune commande de compilation. URL : https://jalberterie-livret.pages.dev/. Aucun changement DNS ou OVH effectué dans ce fil. Le Worker créé initialement a été supprimé avant création de Pages.

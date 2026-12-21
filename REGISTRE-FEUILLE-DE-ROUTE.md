@@ -14,8 +14,11 @@ Faire de la version V35.5 issue de l'archive de publication OVH le socle de réf
 | LIV-R05 | Créer le dépôt `didoun31770-ui/jalberterie-livret` | Haute | Réalisé | Dépôt accessible, registres et fichiers versionnés |
 | LIV-R06 | Connecter Cloudflare Pages au dépôt GitHub | Haute | Réalisé | URL de préproduction opérationnelle |
 | LIV-R07 | Valider le site publié sur ordinateur et téléphone | Haute | Validé utilisateur | Validation utilisateur explicite |
-| LIV-R08 | Préparer basculement du domaine depuis OVH, avec retour arrière | Haute | À préparer : URL historique à confirmer | Domaine et DNS confirmés avant changement |
+| LIV-R08 | Préparer basculement du domaine depuis OVH, avec retour arrière | Haute | Redirection 302 validée utilisateur ; nettoyage et décision 301 en attente | Domaine et DNS confirmés avant changement |
 | LIV-R09 | Étudier les idées d'amélioration | Basse | En attente | Sélection des idées par l'utilisateur |
 
 ## Règles de livraison
 Ne pas confondre développement réalisé, test réussi et validation utilisateur. Ne pas modifier le DNS ni supprimer l'hébergement historique avant validation. Maintenir les ressources graphiques hors du HTML, référencées par chemins relatifs.
+
+## Jalon du 21 décembre 2026 — redirection
+Adresse historique https://domainedelajalberterie.fr/livret/ redirigée vers https://jalberterie-livret.pages.dev/ par ajout ciblé d'un `.htaccess` HTTP 302. Test confirmé par Sylvain. Répertoire OVH `/home/domaifw/www.racine./livret` ; six fichiers historiques datés du 4 décembre, total 4 949 887 octets, index 4 852 635 octets ; version exacte inconnue. Aucun fichier historique supprimé selon la procédure suivie. DNS inchangés. Anciennes PWA et nettoyage à vérifier ; sauvegarde préalable obligatoire.

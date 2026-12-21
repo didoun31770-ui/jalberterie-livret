@@ -54,3 +54,7 @@ Capture Android : regroupements rectangulaires sans compteurs après JAL-LIV-017
 
 ### JAL-LIV-019 — 21 décembre 2026
 Bouton recentrage demandé par Sylvain. SVG Papa réutilisé dans assets/icons/recenter.svg, contrôle Leaflet en bas à droite, zoom 14 sur coordonnées de référence Papa [44.16,1.89] (précision exacte à confirmer). CSS et JS versionnés v19, commit final a2065d9977e908650af71469103611ac926561ef sur test-datatourisme. Anti-Data URI des fichiers modifiés réussi. Test navigateur et validation utilisateur à faire. Main applicatif inchangé.
+
+
+### JAL-LIV-020 — 21 décembre 2026
+Recentrage sur position actuelle demandé par Sylvain. Bouton GPS distinct, SVG externe, getCurrentPosition uniquement au clic, point bleu, zoom 14, erreurs permission/timeout traitées, aucun stockage des coordonnées par le module. Rayon du catalogue reste centré sur domaine. Version ressources v20, commit 338f4a19c9fb45f25ed6a94a4c8f7c0858073c6c sur test-datatourisme. Contrôle anti-Data URI JS/HTML réussi ; tests GPS autorisé/refusé et navigateur à faire. Main applicatif inchangé.

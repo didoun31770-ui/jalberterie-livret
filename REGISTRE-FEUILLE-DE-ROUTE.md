@@ -78,3 +78,7 @@ Recalcul local Haversine depuis GPS confirmé, distances directes arrondies à 0
 
 ### Stabilisation V24 — 21 décembre 2026
 Sylvain confirme rayon maximal 60 km, défaut 30 km, aucun export 80/100 km. Contrôles statiques du code branche test-datatourisme : origine GPS, plafond, exclusion hébergements, deux recentrages, appel routier, version JS et absence Data URI graphique JS/HTML conformes. Recette réelle navigateur, GPS, routage, cache, PWA et conditions fournisseur encore à valider. Pas de fusion main.
+
+
+### JAL-LIV-025 — 21 décembre 2026
+Cadrage automatique Leaflet fitBounds à l'ouverture et après changement de rayon, enveloppe du cercle autour du domaine et des résultats filtrés, marge 24 px, zoom max 15. Si vue liste/mosaïque, cadrage différé au retour carte. GPS personnel reste recentrage indépendant, ne change pas origine catalogue. Zoom manuel conservé. Commit 5b8db5b13c91cc5e8f48c051ea4836fb5ade178c branche test-datatourisme. Contrôle statique anti-Data URI effectué ; recette navigateur et déploiement effectif à vérifier. Main applicatif inchangé.

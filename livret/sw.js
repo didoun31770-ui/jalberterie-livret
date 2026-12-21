@@ -1,4 +1,4 @@
-const CACHE='jalberterie-livret-ovh-v35.5-images-externes-1';
+const CACHE='jalberterie-livret-ovh-v35.5-images-externes-explorer-test-1';
 const PREFIX='jalberterie-livret-ovh-';
 const BASE=new URL(self.registration.scope).pathname;
 const CORE=['','index.html','manifest.webmanifest','livret-icon-180.png','livret-icon-192.png','livret-icon-512.png'];
@@ -17,6 +17,8 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
+  // The online explorer must never overwrite the offline welcome booklet.
+  if(url.pathname.startsWith(BASE+'explorer/'))return;
   if(req.mode==='navigate'){
     event.respondWith(fetch(req).then(response=>{
       if(response.ok&&response.type==='basic'){

@@ -82,3 +82,7 @@ Sylvain confirme rayon maximal 60 km, défaut 30 km, aucun export 80/100 km. Con
 
 ### JAL-LIV-025 — 21 décembre 2026
 Cadrage automatique Leaflet fitBounds à l'ouverture et après changement de rayon, enveloppe du cercle autour du domaine et des résultats filtrés, marge 24 px, zoom max 15. Si vue liste/mosaïque, cadrage différé au retour carte. GPS personnel reste recentrage indépendant, ne change pas origine catalogue. Zoom manuel conservé. Commit 5b8db5b13c91cc5e8f48c051ea4836fb5ade178c branche test-datatourisme. Contrôle statique anti-Data URI effectué ; recette navigateur et déploiement effectif à vérifier. Main applicatif inchangé.
+
+
+### JAL-LIV-026 — Correctif V25
+Retour utilisateur : carte réactive mais repères absents. Cause probable identifiée : L.circle non monté, getBounds dépend de la projection carte ; exception capturée comme erreur catalogue et effacement résultats. Remplacement par L.latLng(origin).toBounds(diamètre), isolation exception cadrage dans load. Syntaxe JS et anti-Data URI vérifiés. Commit 328017fe56c7a4dd415ff358e34e97e4bd2a46c2 sur test-datatourisme. Validation utilisateur et navigateur en attente, main inchangé.

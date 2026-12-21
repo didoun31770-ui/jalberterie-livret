@@ -110,3 +110,7 @@ Sylvain privilégie un audit transversal de la source mutualisée plutôt qu'une
 
 ### 21/12/2026 — Validation utilisateur des trois centres et audit central
 Sylvain confirme après comparaison cartographique avec les adresses physiques : Jalberterie 44.137673,1.897659 ; Savignac 43.488830,1.008750 ; Ispagnac 44.371538,3.534206. Rayon 60 km inchangé. Ancien centre Jalberterie 44.16,1.89 rejeté. Décision : corriger collecte et indexation centrales, y compris workflow quotidien épinglé ; auditer exhaustivité API/exports des trois territoires, puis campagne de recherche des références photos et contrôle de disponibilité/crédits. Préserver actif, staging et comparaison avant promotion. Validation géographique utilisateur acquise ; audit, correction technique et campagne non encore exécutés.
+
+
+### JAL-LIV-030 — 21/12/2026 (mise à jour)
+**Audit de la source mutualisée terminé et correction publiée.** GPS 44.137673,1.897659 ; 8816 fiches Jalberterie, 69 ajouts et 365 retraits hors rayon, 6334 avec références médias, 2482 sans. [Bilan central](https://github.com/didoun31770-ui/tourisme-mutualise/blob/main/audits/2026-12-21-bilan.md). Contrôle public réussi. Campagne photo centrale DT-PHOTO-002 en cours (14 liens candidats retrouvés sur 8 fiches des trois zones, non publiés). À faire : recette réelle V29 test-datatourisme avec source corrigée, filtres/exclusion hébergements, cache, fallback local et affichage images ; comparer les restaurants signalés par Sylvain. Main du livret inchangé.

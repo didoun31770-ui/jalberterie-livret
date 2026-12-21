@@ -25,8 +25,18 @@ let cache=new Map(),observer=null;
 const safeDetail=path=>typeof path==="string"&&/^details\/[a-z0-9-]+\.json$/i.test(path);
 async function getJSON(url){const response=await fetch(url,{signal:AbortSignal.timeout(15000),credentials:"omit"});if(!response.ok)throw Error("HTTP "+response.status);return response.json()}
 function checkManifest(m){if(!m||!Array.isArray(m.bands)||m.bands.length!==7||!m.bands.every((b,i)=>b.maxKm===allowedBands[i]&&b.file==="band-"+b.maxKm+".json"))throw Error("Manifeste invalide");return m}
+let radiusFitPending=true;
+function fitSelectedRadius(){
+ if(!map||view!=="map"||loading||!radiusFitPending)return;
+ radiusFitPending=false;
+ map.invalidateSize();
+ const bounds=L.circle(origin,{radius:Number($("radius").value)*1000}).getBounds();
+ for(const r of filtered)bounds.extend([r.location.lat,r.location.lon]);
+ map.fitBounds(bounds,{padding:[24,24],maxZoom:15,animate:false});
+ drawMap();
+}
 async function load(){
- const token=++epoch,radius=Number($("radius").value);loading=true;$("retry").hidden=true;$("status").textContent="Chargement du catalogue…";$("more").hidden=true;
+ const token=++epoch,radius=Number($("radius").value);radiusFitPending=true;loading=true;$("retry").hidden=true;$("status").textContent="Chargement du catalogue…";$("more").hidden=true;
  for(const root of roots){try{
   const m=checkManifest(await getJSON(root+"manifest.json"));if(token!==epoch)return;
   const bands=await Promise.all(m.bands.filter(b=>b.maxKm<=Math.min(60,radius+10)).map(b=>getJSON(root+b.file)));
@@ -36,7 +46,7 @@ async function load(){
   if(currentRoot!==root)cache.clear();currentRoot=root;manifest=m;loading=false;
   $("freshness").textContent=m.generated?"Export du "+new Date(m.generated).toLocaleDateString("fr-FR")+".":"";
   if(root!==roots[0])$("freshness").textContent+=" Source de secours.";
-  limit=40;render();return;
+  limit=40;render();fitSelectedRadius();return;
  }catch(e){if(token!==epoch)return}}
  if(token!==epoch)return;loading=false;records=[];render();$("status").textContent="Catalogue indisponible. Les recommandations du livret restent accessibles.";$("retry").hidden=false;
 }
@@ -55,7 +65,7 @@ function render(){
  if(observer)observer.disconnect();observer="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){observer.unobserve(e.target);mountPhoto(e.target,e.target._record)}}),{rootMargin:"150px"}):null;
  $("results").className=view==="grid"?"resultgrid":"resultlist";$("results").replaceChildren(...filtered.slice(0,limit).map(card));if(!filtered.length)$("results").append(el("p","Aucun lieu correspondant aux filtres."));
 }
-function setView(v){view=v;limit=40;render()}
+function setView(v){view=v;limit=40;render();fitSelectedRadius();}
 function drawMap(){
  if(!window.L){$("map").textContent="Carte indisponible. Utilisez la mosaïque ou la liste.";return}
  if(!map){map=L.map("map").setView(origin,10);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);markers=L.layerGroup().addTo(map);map.on("zoomend",drawMap);const control=L.control({position:"bottomright"});control.onAdd=()=>{const b=el("button","","origin-recenter");b.type="button";b.title="Recentrer sur le Domaine de la Jalberterie";b.setAttribute("aria-label",b.title);const img=el("img");img.src="assets/icons/recenter.svg";img.alt="";b.append(img);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);b.onclick=()=>map.setView(origin,14);return b};control.addTo(map);const gps=L.control({position:"bottomright"});let userMarker=null;gps.onAdd=()=>{const b=el("button","","origin-recenter");b.type="button";b.title="Recentrer sur ma position";b.setAttribute("aria-label",b.title);const img=el("img");img.src="assets/icons/my-position.svg";img.alt="";b.append(img);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);b.onclick=()=>{if(!navigator.geolocation){alert("Géolocalisation indisponible sur cet appareil.");return}b.disabled=true;b.setAttribute("aria-busy","true");const done=()=>{b.disabled=false;b.removeAttribute("aria-busy")};navigator.geolocation.getCurrentPosition(p=>{done();const coords=[p.coords.latitude,p.coords.longitude];if(userMarker)userMarker.remove();userMarker=L.circleMarker(coords,{radius:8,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).addTo(map).bindTooltip("Ma position");map.setView(coords,14)},e=>{done();alert(e.code===1?"Autorise la localisation dans les paramètres du navigateur.": "Position indisponible. Réessaie dans quelques instants.")},{enableHighAccuracy:true,timeout:12000,maximumAge:30000})};return b};gps.addTo(map);L.circleMarker(origin,{radius:8,color:"#172e33",fillColor:"#d8dfad",fillOpacity:1}).addTo(map).bindTooltip("La Jalberterie — secteur de départ")}

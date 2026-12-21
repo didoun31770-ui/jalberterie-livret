@@ -90,3 +90,7 @@ Retour utilisateur : carte réactive mais repères absents. Cause probable ident
 
 ### JAL-LIV-027 — Animation du cadrage
 Remplacement fitBounds instantané par flyToBounds durée 0,85 s, respect prefers-reduced-motion, arrêt animation précédente. Origine et rayon inchangés. Syntaxe JS et anti-Data URI vérifiés. Commit f9de496be03b0c2bd373aee1c97cf6045f88d167 branche test-datatourisme. Fluidité et repères à valider sur téléphone, déploiement effectif non vérifié. Main inchangé.
+
+
+### JAL-LIV-028 — Fiches Portail Papa
+Reprise des SVG navigation/location/phone/globe/share depuis version-b/explorer du portail Papa, barre compacte, cœur rouge, typographie et encadré routier adaptés palette Jalberterie. Capture utilisateur confirme affichage estimation routière 13,5 km / 24 min. Syntaxe JS et absence Data URI dans JS/SVG contrôlées. Commit c295c49edbaa1e4760333785032df05bd18e265f branche test-datatourisme. Rendu mobile, actions et galerie à valider ; pas de fusion main. Les périodes et tarifs du modèle Papa ne sont pas encore transposés.

@@ -73,10 +73,30 @@ function drawMap(){
 }
 function link(text,url){const a=el("a",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
 function web(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
+
+// Routing preview: fixed catalogue origin, never visitor GPS.
+const roadCache=new Map(),roadTTL=30*86400000;
+async function roadEstimate(coords){
+ const key="jalberterie:road:v1:"+origin.join(",")+":"+coords.join(",");
+ let saved=roadCache.get(key);try{saved=saved||JSON.parse(localStorage.getItem(key)||"null")}catch{}
+ if(saved&&Date.now()-saved.at<roadTTL&&Number.isFinite(saved.km)&&Number.isFinite(saved.min))return saved;
+ const points=[origin,coords].map(p=>p.slice().reverse().join(",")).join(";");
+ const response=await fetch("https://routing.openstreetmap.de/routed-car/route/v1/driving/"+points+"?overview=false&steps=false",{signal:AbortSignal.timeout(8000),credentials:"omit",referrerPolicy:"no-referrer"});
+ if(!response.ok)throw Error("Route unavailable");
+ const data=await response.json(),r=data.routes?.[0];
+ if(data.code!=="Ok"||!r||!Number.isFinite(r.distance)||!Number.isFinite(r.duration)||r.distance<0||r.duration<0)throw Error("Route unavailable");
+ const result={km:r.distance/1000,min:Math.round(r.duration/60),at:Date.now()};roadCache.set(key,result);try{localStorage.setItem(key,JSON.stringify(result))}catch{}return result;
+}
+function mountRoad(body,r,token){
+ const box=el("div","","road-estimate"),status=el("p","Distance routière : calcul en cours…");status.setAttribute("role","status");box.append(status,el("small","Depuis le point de référence du domaine (position approximative). Estimation hors trafic · OpenStreetMap / FOSSGIS."));body.append(box);
+ roadEstimate([r.location.lat,r.location.lon]).then(v=>{if(token===detailEpoch&&box.isConnected)status.textContent="En voiture : "+v.km.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km · "+v.min+" min environ"}).catch(()=>{if(token===detailEpoch&&box.isConnected)status.textContent="Distance routière indisponible."});
+}
+
 async function openDetail(r){
  const token=++detailEpoch,d=$("detail"),body=$("body");body.replaceChildren(el("h2",r.label),el("p","Chargement de la fiche…"));if(!d.open)d.showModal();
  try{const data=await detailData(r);if(token!==detailEpoch||!d.open)return;const f=data.normalized;if(!f)throw Error("Fiche indisponible");
  body.replaceChildren(el("h2",r.label),el("p",groups(r).map(g=>labels[g]||g).join(" · ")),el("p",r.location.distanceKm+" km à vol d’oiseau"));
+ mountRoad(body,r,token);
  const actions=el("div","","actions"),coords=[r.location.lat,r.location.lon],loc=el("button","Localiser"),share=el("button","Partager");
  loc.onclick=()=>{d.close();setView("map");if(map)map.setView(coords,15)};
  share.onclick=async()=>{const u=new URL(location.href);u.searchParams.set("fiche",r.id);try{if(navigator.share)await navigator.share({title:r.label,url:u.href});else{await navigator.clipboard.writeText(u.href);share.textContent="Lien copié"}}catch{}};

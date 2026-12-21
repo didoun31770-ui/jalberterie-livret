@@ -33,3 +33,7 @@ Adresse historique https://domainedelajalberterie.fr/livret/ redirigée vers htt
 
 ### Reprise actualisée
 Lire les quatre registres, vérifier le dépôt et la redirection 302 validée. Tester une ancienne PWA OVH, sauvegarder les fichiers historiques avant tout nettoyage, vérifier les liens externes et décider avec Sylvain du passage éventuel en 301. Ne pas toucher à la vitrine ni au DNS.
+
+
+### 21 décembre 2026 — anciennes PWA
+Sylvain confirme être le seul testeur des anciennes PWA OVH et les avoir désinstallées. Point anciennes PWA clôturé par suppression des installations, sans test de migration en place. Nettoyage OVH autorisé après sauvegarde locale des six fichiers historiques ; conserver impérativement le répertoire livret et son `.htaccess` 302. Suppression serveur et test après nettoyage non encore confirmés.

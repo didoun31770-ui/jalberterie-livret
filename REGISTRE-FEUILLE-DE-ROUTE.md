@@ -50,3 +50,7 @@ Capture Android utilisateur : mosaïque écrasée verticalement après JAL-LIV-0
 
 ### JAL-LIV-017 — 21 décembre 2026
 Capture utilisateur : compteurs cartographiques superposés et points sans pictogrammes. Adaptation de drawMap Papa : projection en pixels, cellules 64 px, centre moyen, marqueurs ronds et pictogrammes Unicode provisoires. Commits 01abe0c755bb1a6316e131bfabeb9d42844cebe7 et 76349d709852d550a21a5edc5959c24069baa5c6 sur test-datatourisme. Anti-Data URI JS/CSS réussi ; recette navigateur et remplacement par SVG Papa à faire. Main applicatif inchangé.
+
+
+### JAL-LIV-019 — 21 décembre 2026
+Bouton recentrage demandé par Sylvain. SVG Papa réutilisé dans assets/icons/recenter.svg, contrôle Leaflet en bas à droite, zoom 14 sur coordonnées de référence Papa [44.16,1.89] (précision exacte à confirmer). CSS et JS versionnés v19, commit final a2065d9977e908650af71469103611ac926561ef sur test-datatourisme. Anti-Data URI des fichiers modifiés réussi. Test navigateur et validation utilisateur à faire. Main applicatif inchangé.

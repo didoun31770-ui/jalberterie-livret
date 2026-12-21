@@ -86,3 +86,7 @@ Cadrage automatique Leaflet fitBounds à l'ouverture et après changement de ray
 
 ### JAL-LIV-026 — Correctif V25
 Retour utilisateur : carte réactive mais repères absents. Cause probable identifiée : L.circle non monté, getBounds dépend de la projection carte ; exception capturée comme erreur catalogue et effacement résultats. Remplacement par L.latLng(origin).toBounds(diamètre), isolation exception cadrage dans load. Syntaxe JS et anti-Data URI vérifiés. Commit 328017fe56c7a4dd415ff358e34e97e4bd2a46c2 sur test-datatourisme. Validation utilisateur et navigateur en attente, main inchangé.
+
+
+### JAL-LIV-027 — Animation du cadrage
+Remplacement fitBounds instantané par flyToBounds durée 0,85 s, respect prefers-reduced-motion, arrêt animation précédente. Origine et rayon inchangés. Syntaxe JS et anti-Data URI vérifiés. Commit f9de496be03b0c2bd373aee1c97cf6045f88d167 branche test-datatourisme. Fluidité et repères à valider sur téléphone, déploiement effectif non vérifié. Main inchangé.

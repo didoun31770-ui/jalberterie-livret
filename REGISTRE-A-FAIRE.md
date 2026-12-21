@@ -50,3 +50,7 @@ Capture utilisateur : compteurs cartographiques superposés et points sans picto
 
 ### JAL-LIV-018 — 21 décembre 2026
 Capture Android : regroupements rectangulaires sans compteurs après JAL-LIV-017. Hypothèse CSS ancien avec JS nouveau. Versionnement synchronisé explorer.css?v=18 et explorer.js?v=18 dans index.html, commit a6e2a069d9f1c79868241a65c6c30315f608f4af sur test-datatourisme. Recette en attente ; cause non confirmée. Main applicatif inchangé.
+
+
+### JAL-LIV-019 — 21 décembre 2026
+Bouton recentrage demandé par Sylvain. SVG Papa réutilisé dans assets/icons/recenter.svg, contrôle Leaflet en bas à droite, zoom 14 sur coordonnées de référence Papa [44.16,1.89] (précision exacte à confirmer). CSS et JS versionnés v19, commit final a2065d9977e908650af71469103611ac926561ef sur test-datatourisme. Anti-Data URI des fichiers modifiés réussi. Test navigateur et validation utilisateur à faire. Main applicatif inchangé.

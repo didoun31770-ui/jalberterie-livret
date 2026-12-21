@@ -57,7 +57,7 @@ function render(){
 function setView(v){view=v;limit=40;render()}
 function drawMap(){
  if(!window.L){$("map").textContent="Carte indisponible. Utilisez la mosaïque ou la liste.";return}
- if(!map){map=L.map("map").setView(origin,10);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);markers=L.layerGroup().addTo(map);map.on("zoomend",drawMap);L.circleMarker(origin,{radius:8,color:"#172e33",fillColor:"#d8dfad",fillOpacity:1}).addTo(map).bindTooltip("La Jalberterie — secteur de départ")}
+ if(!map){map=L.map("map").setView(origin,10);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);markers=L.layerGroup().addTo(map);map.on("zoomend",drawMap);const control=L.control({position:"bottomright"});control.onAdd=()=>{const b=el("button","","origin-recenter");b.type="button";b.title="Recentrer sur le Domaine de la Jalberterie";b.setAttribute("aria-label",b.title);const img=el("img");img.src="assets/icons/recenter.svg";img.alt="";b.append(img);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);b.onclick=()=>map.setView(origin,14);return b};control.addTo(map);L.circleMarker(origin,{radius:8,color:"#172e33",fillColor:"#d8dfad",fillOpacity:1}).addTo(map).bindTooltip("La Jalberterie — secteur de départ")}
  if(view!=="map")return;
  markers.clearLayers();requestAnimationFrame(()=>map.invalidateSize());
  const zoom=map.getZoom(),buckets=new Map(),size=64;

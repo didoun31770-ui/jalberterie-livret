@@ -66,3 +66,7 @@ Décision Sylvain : exclure systématiquement les hébergements concurrents du l
 
 ### JAL-LIV-022 — 21 décembre 2026
 Prototype routier propre à Jalberterie, sans mutualisation (décision Sylvain). OSRM FOSSGIS routing.openstreetmap.de, calcul asynchrone à ouverture fiche, cache local 30 jours, timeout 8 s, distance et durée hors trafic, erreur non bloquante. Origine provisoire [44.16,1.89] explicitement signalée. Commit 3fced71b3645f78b9e2f79ed9b4512bab06f8ab8 branche test-datatourisme. Contrôle statique anti-Data URI JS réussi ; vérifier coordonnées exactes, conditions d'utilisation du service public, CORS, réponse réelle, cache, non-régression avant production. Aucun changement applicatif main ni autres portails.
+
+
+### JAL-LIV-023 — 21 décembre 2026
+Coordonnées publiques du Domaine de la Jalberterie confirmées par Sylvain depuis Google Maps : latitude 44.137673, longitude 1.897659. Source https://maps.app.goo.gl/ENpcTXMn9P2gnnkf8?g_st=ac. Remplacement de l'origine approximative dans explorer.js pour carte, recentrage et routage ; clé de cache inclut origine. Commit 02dc43a888a7d755e5653825b156261529bf6aee branche test-datatourisme, v23. Anti-Data URI réussi. Distances à vol d'oiseau du catalogue mutualisé non recalculées : origine source à vérifier. Recette navigateur et routage réel à faire. Main applicatif inchangé.

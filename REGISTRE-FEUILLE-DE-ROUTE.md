@@ -62,3 +62,7 @@ Recentrage sur position actuelle demandé par Sylvain. Bouton GPS distinct, SVG 
 
 ### JAL-LIV-021 — 21 décembre 2026
 Décision Sylvain : exclure systématiquement les hébergements concurrents du livret. Catégorie supprimée du sélecteur, enregistrements portant le groupe hebergements exclus à l'ingestion et au filtrage, y compris multi-catégories, favoris et liens directs. Source mutualisée inchangée. Version v21, commit final edaf95089ec6a56bf5ab3d2e3d3fce56eb98cb9f sur test-datatourisme. Contrôles statiques anti-Data URI et présence filtre réussis ; recette navigateur et couverture taxonomique à vérifier. Main applicatif inchangé.
+
+
+### JAL-LIV-022 — 21 décembre 2026
+Prototype routier propre à Jalberterie, sans mutualisation (décision Sylvain). OSRM FOSSGIS routing.openstreetmap.de, calcul asynchrone à ouverture fiche, cache local 30 jours, timeout 8 s, distance et durée hors trafic, erreur non bloquante. Origine provisoire [44.16,1.89] explicitement signalée. Commit 3fced71b3645f78b9e2f79ed9b4512bab06f8ab8 branche test-datatourisme. Contrôle statique anti-Data URI JS réussi ; vérifier coordonnées exactes, conditions d'utilisation du service public, CORS, réponse réelle, cache, non-régression avant production. Aucun changement applicatif main ni autres portails.

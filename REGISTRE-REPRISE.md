@@ -58,3 +58,7 @@ Sylvain confirme que la prévisualisation DATAtourisme fonctionne, mais juge son
 
 ### JAL-LIV-016 — 21 décembre 2026
 Capture Android utilisateur : mosaïque écrasée verticalement après JAL-LIV-015. Correctif CSS sur test-datatourisme, commit d289a7cbd5f6a4b87dbb1f3910eac263aea65ce9 : pistes de grille max-content, cartes non compressées, défilement interne. Contrôle anti-Data URI CSS réussi ; recette visuelle mosaïque et liste à refaire. Main applicatif inchangé.
+
+
+### JAL-LIV-017 — 21 décembre 2026
+Capture utilisateur : compteurs cartographiques superposés et points sans pictogrammes. Adaptation de drawMap Papa : projection en pixels, cellules 64 px, centre moyen, marqueurs ronds et pictogrammes Unicode provisoires. Commits 01abe0c755bb1a6316e131bfabeb9d42844cebe7 et 76349d709852d550a21a5edc5959c24069baa5c6 sur test-datatourisme. Anti-Data URI JS/CSS réussi ; recette navigateur et remplacement par SVG Papa à faire. Main applicatif inchangé.

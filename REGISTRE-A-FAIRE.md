@@ -13,7 +13,11 @@
 | JAL-LIV-009 | Haute | Réalisé, validé utilisateur | Déployer Cloudflare Pages depuis main, sortie livret. |
 | JAL-LIV-010 | Haute | Réalisé, validé utilisateur | Identifier et vérifier URL historique OVH, préparer redirection et retour arrière. |
 | JAL-LIV-011 | Haute | Partiel : wiki actualisé, commit stable à identifier | Actualiser le second cerveau et identifier le commit de référence stable. |
-| JAL-LIV-012 | Haute | À faire | Tester ancienne PWA installée, sauvegarder les six fichiers OVH avant nettoyage et décider du maintien 302 ou passage 301. |
+| JAL-LIV-012 | Haute | À faire | Anciennes PWA : clôturé par désinstallation confirmée. Sauvegarder les six fichiers OVH avant nettoyage, conserver .htaccess et tester la redirection après suppression ; maintien 302 recommandé. |
 
 ## Jalon du 21 décembre 2026 — redirection
 Adresse historique https://domainedelajalberterie.fr/livret/ redirigée vers https://jalberterie-livret.pages.dev/ par ajout ciblé d'un `.htaccess` HTTP 302. Test confirmé par Sylvain. Répertoire OVH `/home/domaifw/www.racine./livret` ; six fichiers historiques datés du 4 décembre, total 4 949 887 octets, index 4 852 635 octets ; version exacte inconnue. Aucun fichier historique supprimé selon la procédure suivie. DNS inchangés. Anciennes PWA et nettoyage à vérifier ; sauvegarde préalable obligatoire.
+
+
+### 21 décembre 2026 — anciennes PWA
+Sylvain confirme être le seul testeur des anciennes PWA OVH et les avoir désinstallées. Point anciennes PWA clôturé par suppression des installations, sans test de migration en place. Nettoyage OVH autorisé après sauvegarde locale des six fichiers historiques ; conserver impérativement le répertoire livret et son `.htaccess` 302. Suppression serveur et test après nettoyage non encore confirmés.

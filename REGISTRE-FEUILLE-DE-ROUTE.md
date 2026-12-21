@@ -14,8 +14,10 @@ Faire de la version V35.5 issue de l'archive de publication OVH le socle de réf
 | LIV-R05 | Créer le dépôt `didoun31770-ui/jalberterie-livret` | Haute | Réalisé | Dépôt accessible, registres et fichiers versionnés |
 | LIV-R06 | Connecter Cloudflare Pages au dépôt GitHub | Haute | Réalisé | URL de préproduction opérationnelle |
 | LIV-R07 | Valider le site publié sur ordinateur et téléphone | Haute | Validé utilisateur | Validation utilisateur explicite |
-| LIV-R08 | Préparer basculement du domaine depuis OVH, avec retour arrière | Haute | Redirection 302 validée utilisateur ; nettoyage et décision 301 en attente | Domaine et DNS confirmés avant changement |
+| LIV-R08 | Préparer basculement du domaine depuis OVH, avec retour arrière | Haute | Redirection 302 et nettoyage validés utilisateur ; maintien 302 | Domaine et DNS confirmés avant changement |
 | LIV-R09 | Étudier les idées d'amélioration | Basse | En attente | Sélection des idées par l'utilisateur |
+
+| LIV-R10 | Intégrer le catalogue DATAtourisme dans une page autonome | Haute | Prototype en prévisualisation non confirmée | Test réel puis validation utilisateur, sans modifier les recommandations. |
 
 ## Règles de livraison
 Ne pas confondre développement réalisé, test réussi et validation utilisateur. Ne pas modifier le DNS ni supprimer l'hébergement historique avant validation. Maintenir les ressources graphiques hors du HTML, référencées par chemins relatifs.
@@ -30,3 +32,9 @@ Sylvain confirme être le seul testeur des anciennes PWA OVH et les avoir désin
 
 ### Nettoyage OVH — 21 décembre 2026
 Sylvain confirme la suppression des six fichiers historiques (4 949 887 octets). Conservation du répertoire et du .htaccess prescrite ; sauvegarde locale et test de redirection après suppression non explicitement confirmés. Maintien HTTP 302 recommandé. Ne pas modifier le DNS.
+
+
+## 21 décembre 2026 — JAL-LIV-013 — Explorer les alentours (DATAtourisme)
+Sylvain confirme le 21/12/2026 que la redirection fonctionne encore en navigation privée après suppression des six fichiers historiques OVH. Anciennes PWA désinstallées, navigation privée validée utilisateur, sauvegarde locale non explicitement confirmée. Maintien du 302 et DNS inchangés.
+Décision utilisateur : conserver intégralement les recommandations éditoriales et ajouter une page d'exploration distincte inspirée de Papa/Ispagnac. Source mutualisée en lecture seule : https://didoun31770-ui.github.io/tourisme-mutualise/data/tourisme-index-60/jalberterie/manifest.json ; repli Ispagnac `data/tourisme-index-60/jalberterie/`. Test navigateur du manifeste : export du 21/12, 12 entrées à 5 km, 1 800 à 30 km avant filtres, 9 112 entrées jusqu'à 60 km (somme des bandes). Bande 5 km et fiche Les Jardins de Quercy contrôlées ; Papa en ligne sur territoire Jalberterie affiche 1 198 résultats à 30 km, carte/mosaïque et fiche avec galerie et crédit observées. Aucune clé API côté client, aucun changement de base.
+Prototype indépendant, branche `test-datatourisme`, code a2489e0c41f5310dc6879c472a03949777715c8c, base stable 929fc1a1921b7dddeb1e0b989c26449f707db25c. Fichiers `livret/explorer/index.html`, `explorer.css`, `explorer.js`, `gallery.js` réutilisant la galerie Papa ; source, filtres, rayon de 5 à 60 km, carte Leaflet, liste/mosaïque, tri, favoris locaux isolés et fiches. Aucun code Firebase, aucune donnée familiale. Hébergements, services, autres décochés par défaut ; agenda filtre dates expirées. Français uniquement à ce stade. SW de la branche exclut explorer du cache de navigation pour ne pas écraser le livret hors connexion. Aucun changement de code sur main. Contrôles de syntaxe, manifeste, filtres, chemins de détail et absence Data URI graphiques réussis sur les quatre nouveaux fichiers. Test de prévisualisation Cloudflare à https://test-datatourisme.jalberterie-livret.pages.dev/explorer/ : sert encore l'ancien livret, déploiement de la branche non confirmé ; aucun résultat de recette du nouveau module en ligne (CORS, carte, photos, mobile, liens, PWA non vérifiés). Vérifier que les droits médias permettent la diffusion commerciale des photos, conserver crédits, ne pas republier les images sans validation ; prévoir langues, raccordement au menu et articulation avec les favoris existants après recette. Ne pas fusionner main avant validation utilisateur.

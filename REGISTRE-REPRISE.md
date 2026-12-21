@@ -27,3 +27,9 @@ Identifier l'adresse historique OVH et préparer une redirection réversible ver
 
 ## Organisation documentaire — décision du 21 décembre 2026
 Quatre registres à maintenir à chaque étape : `REGISTRE-FEUILLE-DE-ROUTE.md` (jalons), `REGISTRE-REPRISE.md` (continuité et prompt), `REGISTRE-IDEES.md` (suggestions non validées), `REGISTRE-A-FAIRE.md` (tâches et anomalies). Les idées ne deviennent des tâches qu'après arbitrage. Projet de déploiement confirmé : GitHub puis Cloudflare Pages, **pas** de publication directe sur OVH. Cloudflare Pages déployé et validé par l'utilisateur le 21 décembre 2026. Branche main, répertoire de sortie livret, aucune commande de compilation. URL : https://jalberterie-livret.pages.dev/. Aucun changement DNS ou OVH effectué dans ce fil. Le Worker créé initialement a été supprimé avant création de Pages.
+
+## Jalon du 21 décembre 2026 — redirection
+Adresse historique https://domainedelajalberterie.fr/livret/ redirigée vers https://jalberterie-livret.pages.dev/ par ajout ciblé d'un `.htaccess` HTTP 302. Test confirmé par Sylvain. Répertoire OVH `/home/domaifw/www.racine./livret` ; six fichiers historiques datés du 4 décembre, total 4 949 887 octets, index 4 852 635 octets ; version exacte inconnue. Aucun fichier historique supprimé selon la procédure suivie. DNS inchangés. Anciennes PWA et nettoyage à vérifier ; sauvegarde préalable obligatoire.
+
+### Reprise actualisée
+Lire les quatre registres, vérifier le dépôt et la redirection 302 validée. Tester une ancienne PWA OVH, sauvegarder les fichiers historiques avant tout nettoyage, vérifier les liens externes et décider avec Sylvain du passage éventuel en 301. Ne pas toucher à la vitrine ni au DNS.

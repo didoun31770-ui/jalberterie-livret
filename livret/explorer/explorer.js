@@ -29,10 +29,12 @@ let radiusFitPending=true;
 function fitSelectedRadius(){
  if(!map||view!=="map"||loading||!radiusFitPending)return;
  radiusFitPending=false;
- map.invalidateSize();
+ map.stop();map.invalidateSize();
  const bounds=L.latLng(origin).toBounds(Number($("radius").value)*2000);
  for(const r of filtered)bounds.extend([r.location.lat,r.location.lon]);
- map.fitBounds(bounds,{padding:[24,24],maxZoom:15,animate:false});
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced)map.fitBounds(bounds,{padding:[24,24],maxZoom:15,animate:false});
+ else map.flyToBounds(bounds,{padding:[24,24],maxZoom:15,duration:0.85});
  drawMap();
 }
 async function load(){

@@ -11,6 +11,7 @@ const groups=r=>arr(r.taxonomy?.groups);
 const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"});
 const visibleEvent=r=>!groups(r).includes("evenements")||arr(r.periods).some(p=>typeof p.end==="string"&&p.end.slice(0,10)>=today());
 const validLocation=r=>Number.isFinite(r.location?.lat)&&Number.isFinite(r.location?.lon)&&Number.isFinite(r.location?.distanceKm)&&r.location.distanceKm>=0;
+function exactDistance(r){const rad=Math.PI/180,lat=r.location?.lat,lon=r.location?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))return r;const a=Math.sin((lat-origin[0])*rad/2)**2+Math.cos(origin[0]*rad)*Math.cos(lat*rad)*Math.sin((lon-origin[1])*rad/2)**2;return {...r,location:{...r.location,distanceKm:Math.round(6371*2*Math.asin(Math.sqrt(Math.min(1,a)))*100)/100}}}
 function selectRecords(records,{radius,active,query="",favorites=null,sort="near"}){
  const terms=fold(query).trim().split(/\s+/).filter(Boolean);
  return records.filter(r=>!groups(r).includes("hebergements")&&validLocation(r)&&r.location.distanceKm<=radius&&groups(r).some(g=>active.has(g))&&visibleEvent(r)&&terms.every(t=>fold(r.label).includes(t))&&(!favorites||favorites.has(r.id))).sort((a,b)=>sort==="az"?a.label.localeCompare(b.label,"fr"):sort==="far"?b.location.distanceKm-a.location.distanceKm:a.location.distanceKm-b.location.distanceKm);
@@ -28,10 +29,10 @@ async function load(){
  const token=++epoch,radius=Number($("radius").value);loading=true;$("retry").hidden=true;$("status").textContent="Chargement du catalogue…";$("more").hidden=true;
  for(const root of roots){try{
   const m=checkManifest(await getJSON(root+"manifest.json"));if(token!==epoch)return;
-  const bands=await Promise.all(m.bands.filter(b=>b.maxKm<=radius).map(b=>getJSON(root+b.file)));
+  const bands=await Promise.all(m.bands.filter(b=>b.maxKm<=Math.min(60,radius+10)).map(b=>getJSON(root+b.file)));
   if(token!==epoch)return;
   if(!bands.every(Array.isArray))throw Error("Catalogue invalide");
-  records=[...new Map(bands.flat().filter(r=>r&&!groups(r).includes("hebergements")&&typeof r.id==="string"&&typeof r.label==="string"&&safeDetail(r.detail)).map(r=>[r.id,r])).values()];
+  records=[...new Map(bands.flat().filter(r=>r&&!groups(r).includes("hebergements")&&typeof r.id==="string"&&typeof r.label==="string"&&safeDetail(r.detail)).map(r=>[r.id,exactDistance(r)])).values()];
   if(currentRoot!==root)cache.clear();currentRoot=root;manifest=m;loading=false;
   $("freshness").textContent=m.generated?"Export du "+new Date(m.generated).toLocaleDateString("fr-FR")+".":"";
   if(root!==roots[0])$("freshness").textContent+=" Source de secours.";

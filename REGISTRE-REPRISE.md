@@ -114,3 +114,7 @@ Reprise des SVG navigation/location/phone/globe/share depuis version-b/explorer 
 
 ### JAL-LIV-029 — Correctif affichage fiches
 Capture V28 : pictogrammes surdimensionnés, anciennes règles CSS apparentes. Cause cache/désynchronisation suspectée non confirmée. Dimensions de secours 36 px et disposition compacte appliquées aux éléments JS ; versions CSS/JS 29. Syntaxe JS et anti-Data URI contrôlées. Commit 72cf47e4d13f53b7d1ab35b78509bd968e5cd6a1 branche test-datatourisme. Recette mobile en attente, main inchangé.
+
+
+### JAL-LIV-030 — Audit exhaustivité DATAtourisme (priorité haute, à faire)
+Utilisateur signale restaurants proches et images manquants. Vérification des scripts ispagnac-demo/tools/datatourisme_collect_radius.py et datatourisme_index_extended.py : origine Jalberterie encore 44.16,1.89, différente du GPS confirmé 44.137673,1.897659 (~2,6 km). Audit Savignac DT-PHOTO-001 réutilisable. Comparer export actif, collecte API candidate 60 km centre exact, UUID, catégories, filtres livret, médias bruts/normalisés et disponibilité échantillon. Ne pas modifier autres territoires, ne pas promouvoir ni télécharger massivement avant bilan. Aucune nouvelle collecte exécutée à ce stade.

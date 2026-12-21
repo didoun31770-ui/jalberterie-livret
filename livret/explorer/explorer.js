@@ -30,7 +30,7 @@ function fitSelectedRadius(){
  if(!map||view!=="map"||loading||!radiusFitPending)return;
  radiusFitPending=false;
  map.invalidateSize();
- const bounds=L.circle(origin,{radius:Number($("radius").value)*1000}).getBounds();
+ const bounds=L.latLng(origin).toBounds(Number($("radius").value)*2000);
  for(const r of filtered)bounds.extend([r.location.lat,r.location.lon]);
  map.fitBounds(bounds,{padding:[24,24],maxZoom:15,animate:false});
  drawMap();
@@ -46,7 +46,7 @@ async function load(){
   if(currentRoot!==root)cache.clear();currentRoot=root;manifest=m;loading=false;
   $("freshness").textContent=m.generated?"Export du "+new Date(m.generated).toLocaleDateString("fr-FR")+".":"";
   if(root!==roots[0])$("freshness").textContent+=" Source de secours.";
-  limit=40;render();fitSelectedRadius();return;
+  limit=40;render();try{fitSelectedRadius()}catch(e){console.warn("Cadrage automatique indisponible",e)}return;
  }catch(e){if(token!==epoch)return}}
  if(token!==epoch)return;loading=false;records=[];render();$("status").textContent="Catalogue indisponible. Les recommandations du livret restent accessibles.";$("retry").hidden=false;
 }

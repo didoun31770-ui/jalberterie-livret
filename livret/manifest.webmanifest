@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "La Jalberterie · Livret d’accueil",
+  "short_name": "La Jalberterie",
+  "description": "Votre livret de séjour au Domaine de la Jalberterie.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e5",
+  "theme_color": "#172e33",
+  "icons": [
+    {
+      "src": "./livret-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./livret-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

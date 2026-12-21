@@ -1,0 +1,12 @@
+{
+  "fichiers_images": 61,
+  "references_extraites": 67,
+  "images_base64_restantes": 0,
+  "ressources_absentes": [],
+  "cache_images_referencees": 61,
+  "manifest_valide": true,
+  "fichiers_pwa_presents": true,
+  "index_octets_avant": 9829342,
+  "index_octets_apres": 1348124,
+  "controle_base64_code": true
+}

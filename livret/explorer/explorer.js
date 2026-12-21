@@ -3,7 +3,7 @@
 const roots=["https://didoun31770-ui.github.io/tourisme-mutualise/data/tourisme-index-60/jalberterie/","https://didoun31770-ui.github.io/ispagnac-demo/data/tourisme-index-60/jalberterie/"];
 const labels={restaurants:"Restauration","cafes-bars":"Cafés et bars",patrimoine:"Patrimoine et culture",nature:"Nature et paysages",itineraires:"Itinéraires",sports:"Sports et aventures",baignade:"Baignade et détente",loisirs:"Loisirs",commerces:"Commerces et marchés",terroir:"Terroir",evenements:"Agenda",services:"Services pratiques",autres:"Autres"};
 const colors={patrimoine:"#805538",nature:"#39754b",sports:"#c16b25",itineraires:"#76823d",baignade:"#2586ad",loisirs:"#8b589b",restaurants:"#b34c43","cafes-bars":"#96683e",commerces:"#bd8528",terroir:"#813d62",evenements:"#b64e80",services:"#526b80",hebergements:"#48558c",autres:"#777"};
-const origin=[44.16,1.89]; // display center used by Portail Papa; source computes distances
+const origin=[44.137673,1.897659]; // coordinates confirmed by Sylvain from Google Maps
 const allowedBands=[5,10,20,30,40,50,60];
 const arr=v=>Array.isArray(v)?v:[];
 const fold=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -88,7 +88,7 @@ async function roadEstimate(coords){
  const result={km:r.distance/1000,min:Math.round(r.duration/60),at:Date.now()};roadCache.set(key,result);try{localStorage.setItem(key,JSON.stringify(result))}catch{}return result;
 }
 function mountRoad(body,r,token){
- const box=el("div","","road-estimate"),status=el("p","Distance routière : calcul en cours…");status.setAttribute("role","status");box.append(status,el("small","Depuis le point de référence du domaine (position approximative). Estimation hors trafic · OpenStreetMap / FOSSGIS."));body.append(box);
+ const box=el("div","","road-estimate"),status=el("p","Distance routière : calcul en cours…");status.setAttribute("role","status");box.append(status,el("small","Depuis le Domaine de la Jalberterie. Estimation hors trafic · OpenStreetMap / FOSSGIS."));body.append(box);
  roadEstimate([r.location.lat,r.location.lon]).then(v=>{if(token===detailEpoch&&box.isConnected)status.textContent="En voiture : "+v.km.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km · "+v.min+" min environ"}).catch(()=>{if(token===detailEpoch&&box.isConnected)status.textContent="Distance routière indisponible."});
 }
 

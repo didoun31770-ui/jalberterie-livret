@@ -102,3 +102,7 @@ Capture V28 : pictogrammes surdimensionnés, anciennes règles CSS apparentes. C
 
 ### JAL-LIV-030 — Audit exhaustivité DATAtourisme (priorité haute, à faire)
 Utilisateur signale restaurants proches et images manquants. Vérification des scripts ispagnac-demo/tools/datatourisme_collect_radius.py et datatourisme_index_extended.py : origine Jalberterie encore 44.16,1.89, différente du GPS confirmé 44.137673,1.897659 (~2,6 km). Audit Savignac DT-PHOTO-001 réutilisable. Comparer export actif, collecte API candidate 60 km centre exact, UUID, catégories, filtres livret, médias bruts/normalisés et disponibilité échantillon. Ne pas modifier autres territoires, ne pas promouvoir ni télécharger massivement avant bilan. Aucune nouvelle collecte exécutée à ce stade.
+
+
+### 21/12/2026 — Réorientation audit qualité DATAtourisme
+Sylvain privilégie un audit transversal de la source mutualisée plutôt qu'une campagne isolée Jalberterie. Priorité haute : auditer collecte API/pagination, centres GPS, classification restaurants, médias bruts et normalisés, intégrité SQLite/exports, actualisation et pertes. Réutiliser audits existants. JAL-LIV-030 devient dépendance de cet audit central ; vérifier ensuite filtres locaux. Lecture seule initiale, préserver générations actives et autres applications, aucune promotion avant validation et non-régression. Aucun audit exhaustif exécuté ni collecte lancée à ce jalon.

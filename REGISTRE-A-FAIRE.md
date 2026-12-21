@@ -46,3 +46,7 @@ Capture Android utilisateur : mosaïque écrasée verticalement après JAL-LIV-0
 
 ### JAL-LIV-017 — 21 décembre 2026
 Capture utilisateur : compteurs cartographiques superposés et points sans pictogrammes. Adaptation de drawMap Papa : projection en pixels, cellules 64 px, centre moyen, marqueurs ronds et pictogrammes Unicode provisoires. Commits 01abe0c755bb1a6316e131bfabeb9d42844cebe7 et 76349d709852d550a21a5edc5959c24069baa5c6 sur test-datatourisme. Anti-Data URI JS/CSS réussi ; recette navigateur et remplacement par SVG Papa à faire. Main applicatif inchangé.
+
+
+### JAL-LIV-018 — 21 décembre 2026
+Capture Android : regroupements rectangulaires sans compteurs après JAL-LIV-017. Hypothèse CSS ancien avec JS nouveau. Versionnement synchronisé explorer.css?v=18 et explorer.js?v=18 dans index.html, commit a6e2a069d9f1c79868241a65c6c30315f608f4af sur test-datatourisme. Recette en attente ; cause non confirmée. Main applicatif inchangé.

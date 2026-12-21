@@ -74,3 +74,7 @@ Bouton recentrage demandé par Sylvain. SVG Papa réutilisé dans assets/icons/r
 
 ### JAL-LIV-020 — 21 décembre 2026
 Recentrage sur position actuelle demandé par Sylvain. Bouton GPS distinct, SVG externe, getCurrentPosition uniquement au clic, point bleu, zoom 14, erreurs permission/timeout traitées, aucun stockage des coordonnées par le module. Rayon du catalogue reste centré sur domaine. Version ressources v20, commit 338f4a19c9fb45f25ed6a94a4c8f7c0858073c6c sur test-datatourisme. Contrôle anti-Data URI JS/HTML réussi ; tests GPS autorisé/refusé et navigateur à faire. Main applicatif inchangé.
+
+
+### JAL-LIV-021 — 21 décembre 2026
+Décision Sylvain : exclure systématiquement les hébergements concurrents du livret. Catégorie supprimée du sélecteur, enregistrements portant le groupe hebergements exclus à l'ingestion et au filtrage, y compris multi-catégories, favoris et liens directs. Source mutualisée inchangée. Version v21, commit final edaf95089ec6a56bf5ab3d2e3d3fce56eb98cb9f sur test-datatourisme. Contrôles statiques anti-Data URI et présence filtre réussis ; recette navigateur et couverture taxonomique à vérifier. Main applicatif inchangé.

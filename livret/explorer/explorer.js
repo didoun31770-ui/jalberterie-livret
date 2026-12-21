@@ -60,12 +60,15 @@ function drawMap(){
  if(!map){map=L.map("map").setView(origin,10);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);markers=L.layerGroup().addTo(map);map.on("zoomend",drawMap);L.circleMarker(origin,{radius:8,color:"#172e33",fillColor:"#d8dfad",fillOpacity:1}).addTo(map).bindTooltip("La Jalberterie — secteur de départ")}
  if(view!=="map")return;
  markers.clearLayers();requestAnimationFrame(()=>map.invalidateSize());
- const cell=map.getZoom()>=15?0:Math.pow(2,12-map.getZoom())*0.006, buckets=new Map();
- for(const r of filtered){const p=r.location,k=cell?Math.round(p.lat/cell)+":"+Math.round(p.lon/cell):r.id;if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(r)}
+ const zoom=map.getZoom(),buckets=new Map(),size=64;
+ for(const r of filtered){const p=r.location,xy=map.project([p.lat,p.lon],zoom),k=zoom>=17?r.id:Math.floor(xy.x/size)+":"+Math.floor(xy.y/size);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(r)}
+ const symbols={patrimoine:"🏛",nature:"🌳",sports:"🚴",itineraires:"🥾",baignade:"🏊",loisirs:"🎯",restaurants:"🍴","cafes-bars":"☕",commerces:"🛍",terroir:"🍇",evenements:"📅",services:"ℹ",hebergements:"🏠",autres:"•"};
  for(const rows of buckets.values()){
-  const p=rows[0].location,group=groups(rows[0])[0],multi=rows.length>1;
-  const marker=L.circleMarker([p.lat,p.lon],{radius:multi?12:6,color:multi?"#172e33":colors[group]||"#777",fillOpacity:0.85,weight:2,fillColor:multi?"#d8dfad":colors[group]||"#777"}).addTo(markers);
-  if(multi){marker.bindTooltip(String(rows.length),{permanent:true,direction:"center",className:"cluster"});marker.on("click",()=>map.setView([p.lat,p.lon],Math.min(15,map.getZoom()+2)))}else{marker.bindTooltip(el("span",rows[0].label));marker.on("click",()=>openDetail(rows[0]))}
+ const r=rows[0],p=r.location,g=groups(r)[0],multi=rows.length>1;
+ const center=multi?[rows.reduce((s,x)=>s+x.location.lat,0)/rows.length,rows.reduce((s,x)=>s+x.location.lon,0)/rows.length]:[p.lat,p.lon];
+ const pin=el("span",multi?String(rows.length):symbols[g]||"•",multi?"tourism-cluster":"tourism-pin");pin.style.backgroundColor=multi?"#172e33":colors[g]||"#777";
+ const marker=L.marker(center,{icon:L.divIcon({className:"tourism-marker",html:pin,iconSize:multi?[36,36]:[28,28],iconAnchor:multi?[18,18]:[14,14]})}).addTo(markers);
+ if(multi)marker.on("click",()=>map.setView(center,Math.min(17,zoom+2)));else{marker.bindTooltip(el("span",r.label));marker.on("click",()=>openDetail(r))}
  }
 }
 function link(text,url){const a=el("a",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}

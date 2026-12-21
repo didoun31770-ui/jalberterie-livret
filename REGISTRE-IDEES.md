@@ -11,3 +11,6 @@ Chaque idée reçoit un identifiant, une date, une priorité indicative et un st
 
 ## À enrichir
 Ajouter ici les idées émises dans les prochains fils, sans engager leur développement avant décision.
+
+## Point du 21 décembre 2026
+Publication et tests PWA validés par l'utilisateur. Aucune nouvelle idée arbitrée ; LIV-I001 reste à évaluer.

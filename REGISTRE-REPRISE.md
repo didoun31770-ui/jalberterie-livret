@@ -110,3 +110,7 @@ Remplacement fitBounds instantané par flyToBounds durée 0,85 s, respect prefer
 
 ### JAL-LIV-028 — Fiches Portail Papa
 Reprise des SVG navigation/location/phone/globe/share depuis version-b/explorer du portail Papa, barre compacte, cœur rouge, typographie et encadré routier adaptés palette Jalberterie. Capture utilisateur confirme affichage estimation routière 13,5 km / 24 min. Syntaxe JS et absence Data URI dans JS/SVG contrôlées. Commit c295c49edbaa1e4760333785032df05bd18e265f branche test-datatourisme. Rendu mobile, actions et galerie à valider ; pas de fusion main. Les périodes et tarifs du modèle Papa ne sont pas encore transposés.
+
+
+### JAL-LIV-029 — Correctif affichage fiches
+Capture V28 : pictogrammes surdimensionnés, anciennes règles CSS apparentes. Cause cache/désynchronisation suspectée non confirmée. Dimensions de secours 36 px et disposition compacte appliquées aux éléments JS ; versions CSS/JS 29. Syntaxe JS et anti-Data URI contrôlées. Commit 72cf47e4d13f53b7d1ab35b78509bd968e5cd6a1 branche test-datatourisme. Recette mobile en attente, main inchangé.

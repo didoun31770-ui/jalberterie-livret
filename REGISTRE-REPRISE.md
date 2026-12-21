@@ -54,3 +54,7 @@ Prototype indépendant, branche `test-datatourisme`, code a2489e0c41f5310dc6879c
 
 ### 21 décembre 2026 — adaptation ergonomique Papa (JAL-LIV-015)
 Sylvain confirme que la prévisualisation DATAtourisme fonctionne, mais juge son ergonomie insuffisante. Première adaptation CSS issue des règles mobile.css et v99.css de Papa, commit 8da38135ec59c8caa7b6d5f1048b343f04e9c767 sur test-datatourisme : écran utile maximal, commandes compactes, mosaïque 4:3, favoris superposés, fiche plein écran. Contrôle absence Data URI dans CSS réussi. Déploiement Cloudflare et tests visuels/fonctionnels non confirmés. Transplantation complète des pictogrammes, fenêtres et actions Papa encore à faire ; JAL-LIV-014 reste réservé aux droits médias, langues et non-régression. Main applicatif inchangé. Reprendre sur la branche de test, consulter les sources Papa version-b/explorer et les quatre registres avant modification.
+
+
+### JAL-LIV-016 — 21 décembre 2026
+Capture Android utilisateur : mosaïque écrasée verticalement après JAL-LIV-015. Correctif CSS sur test-datatourisme, commit d289a7cbd5f6a4b87dbb1f3910eac263aea65ce9 : pistes de grille max-content, cartes non compressées, défilement interne. Contrôle anti-Data URI CSS réussi ; recette visuelle mosaïque et liste à refaire. Main applicatif inchangé.

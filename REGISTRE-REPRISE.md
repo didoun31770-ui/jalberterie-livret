@@ -90,3 +90,7 @@ Coordonnées publiques du Domaine de la Jalberterie confirmées par Sylvain depu
 
 ### JAL-LIV-024 — 21 décembre 2026
 Recalcul local Haversine depuis GPS confirmé, distances directes arrondies à 0,01 km, filtrage/tri sur nouvelle distance. Chargement d'une marge de bandes jusqu'à rayon+10 km plafonné à 60 km ; couverture limite 60 km non garantie si origine source différente. Source mutualisée inchangée. Commit 1b47601e9036bd7f8931a12c8fac0806aecf8633 branche test-datatourisme v24. Contrôle statique anti-Data URI réussi ; accès HTTP direct indisponible dans environnement, origine manifeste et service routier non vérifiés. Recette réelle et impact chargement à vérifier. Main applicatif inchangé.
+
+
+### Stabilisation V24 — 21 décembre 2026
+Sylvain confirme rayon maximal 60 km, défaut 30 km, aucun export 80/100 km. Contrôles statiques du code branche test-datatourisme : origine GPS, plafond, exclusion hébergements, deux recentrages, appel routier, version JS et absence Data URI graphique JS/HTML conformes. Recette réelle navigateur, GPS, routage, cache, PWA et conditions fournisseur encore à valider. Pas de fusion main.

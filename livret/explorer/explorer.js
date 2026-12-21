@@ -105,21 +105,21 @@ function mountRoad(body,r,token){
  roadEstimate([r.location.lat,r.location.lon]).then(v=>{if(token===detailEpoch&&box.isConnected)status.textContent="En voiture : "+v.km.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km · "+v.min+" min environ"}).catch(()=>{if(token===detailEpoch&&box.isConnected)status.textContent="Distance routière indisponible."});
 }
 
-function detailIcon(node,key,label){const img=el("img");img.src="assets/icons/"+key+".svg";img.alt="";node.replaceChildren(img,el("span",label));return node}
+function detailIcon(node,key,label){const img=el("img");img.width=36;img.height=36;img.style.cssText="width:36px;height:36px;max-width:36px;flex:none;object-fit:contain;";img.src="assets/icons/"+key+".svg";img.alt="";node.replaceChildren(img,el("span",label));return node}
 function paintDetailFavorite(b,r){b.replaceChildren(el("span",fav.has(r.id)?"♥":"♡","papa-heart-symbol"),el("span","Favoris"));b.setAttribute("aria-pressed",String(fav.has(r.id)))}
 async function openDetail(r){
  const token=++detailEpoch,d=$("detail"),body=$("body");body.replaceChildren(el("h2",r.label),el("p","Chargement de la fiche…"));if(!d.open)d.showModal();d.scrollTop=0;
  try{const data=await detailData(r);if(token!==detailEpoch||!d.open)return;const f=data.normalized;if(!f)throw Error("Fiche indisponible");
  body.replaceChildren(el("h2",r.label),el("p",groups(r).map(g=>labels[g]||g).join(" · ")),el("p",r.location.distanceKm.toLocaleString("fr-FR")+" km à vol d’oiseau"));
  mountRoad(body,r,token);
- const actions=el("div","","actions detail-actions"),coords=[r.location.lat,r.location.lon],loc=el("button","Localiser"),share=el("button","Partager");
+ const actions=el("div","","actions detail-actions");actions.style.cssText="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;align-items:start;";const coords=[r.location.lat,r.location.lon],loc=el("button","Localiser"),share=el("button","Partager");
  loc.onclick=()=>{d.close();setView("map");if(map)map.setView(coords,15)};
  share.onclick=async()=>{const u=new URL(location.href);u.searchParams.set("fiche",r.id);try{if(navigator.share)await navigator.share({title:r.label,url:u.href});else{await navigator.clipboard.writeText(u.href);share.lastChild.textContent="Copié"}}catch{}};
  const fbtn=el("button");paintDetailFavorite(fbtn,r);fbtn.onclick=()=>{updateFav(r);paintDetailFavorite(fbtn,r)};
  actions.append(fbtn,detailIcon(link("Itinéraire","https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(coords.join(","))),"navigation","Itinéraire"),detailIcon(loc,"location","Localiser"));
  const phones=arr(f.phones).filter(x=>typeof x==="string"&&/^[+\d\s().-]+$/.test(x)).slice(0,3);if(phones.length===1)actions.append(detailIcon(link("Appeler","tel:"+phones[0].replace(/[^+\d]/g,"")),"phone","Appeler"));else if(phones.length>1){const call=detailIcon(el("button"),"phone","Appeler"),choices=el("section","","phone-choices");choices.hidden=true;for(const p of phones)choices.append(link(p,"tel:"+p.replace(/[^+\d]/g,"")));call.onclick=()=>{choices.hidden=!choices.hidden};actions.append(call);body.append(choices)}
  const sites=arr(f.websites).map(web).filter(Boolean);if(sites.length)actions.append(detailIcon(link("Site web",sites[0]),"globe","Site web"));
- actions.append(detailIcon(share,"share","Partager"));body.insertBefore(actions,body.children[1]);body.append(el("p",f.description||f.shortDescription||"Description indisponible"));
+ actions.append(detailIcon(share,"share","Partager"));for(const b of actions.children)b.style.cssText="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;width:100%;padding:3px 0;margin:0;border:0;background:transparent;font:500 11px/1.1 system-ui;white-space:nowrap;";body.insertBefore(actions,body.children[1]);body.append(el("p",f.description||f.shortDescription||"Description indisponible"));
  for(const a of arr(f.addresses))body.append(el("p",[...arr(a.streetAddress),a.postalCode,a.addressLocality].filter(Boolean).join(" ")));
  body.append(el("small","Source : DATAtourisme"));if(window.TourismGallery)TourismGallery.mount(body,f,r.label);
  }catch{if(token===detailEpoch&&d.open)body.append(el("p","Fiche détaillée indisponible."))}

@@ -14,3 +14,6 @@ Ajouter ici les idées émises dans les prochains fils, sans engager leur dével
 
 ## Point du 21 décembre 2026
 Publication et tests PWA validés par l'utilisateur. Aucune nouvelle idée arbitrée ; LIV-I001 reste à évaluer.
+
+## Jalon du 21 décembre 2026 — redirection
+Adresse historique https://domainedelajalberterie.fr/livret/ redirigée vers https://jalberterie-livret.pages.dev/ par ajout ciblé d'un `.htaccess` HTTP 302. Test confirmé par Sylvain. Répertoire OVH `/home/domaifw/www.racine./livret` ; six fichiers historiques datés du 4 décembre, total 4 949 887 octets, index 4 852 635 octets ; version exacte inconnue. Aucun fichier historique supprimé selon la procédure suivie. DNS inchangés. Anciennes PWA et nettoyage à vérifier ; sauvegarde préalable obligatoire.

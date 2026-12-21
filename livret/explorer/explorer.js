@@ -1,7 +1,7 @@
 "use strict";
 // Public visitor explorer, derived from Portail Papa's shared catalogue protocol.
 const roots=["https://didoun31770-ui.github.io/tourisme-mutualise/data/tourisme-index-60/jalberterie/","https://didoun31770-ui.github.io/ispagnac-demo/data/tourisme-index-60/jalberterie/"];
-const labels={restaurants:"Restauration","cafes-bars":"Cafés et bars",patrimoine:"Patrimoine et culture",nature:"Nature et paysages",itineraires:"Itinéraires",sports:"Sports et aventures",baignade:"Baignade et détente",loisirs:"Loisirs",commerces:"Commerces et marchés",terroir:"Terroir",evenements:"Agenda",services:"Services pratiques",hebergements:"Hébergements",autres:"Autres"};
+const labels={restaurants:"Restauration","cafes-bars":"Cafés et bars",patrimoine:"Patrimoine et culture",nature:"Nature et paysages",itineraires:"Itinéraires",sports:"Sports et aventures",baignade:"Baignade et détente",loisirs:"Loisirs",commerces:"Commerces et marchés",terroir:"Terroir",evenements:"Agenda",services:"Services pratiques",autres:"Autres"};
 const colors={patrimoine:"#805538",nature:"#39754b",sports:"#c16b25",itineraires:"#76823d",baignade:"#2586ad",loisirs:"#8b589b",restaurants:"#b34c43","cafes-bars":"#96683e",commerces:"#bd8528",terroir:"#813d62",evenements:"#b64e80",services:"#526b80",hebergements:"#48558c",autres:"#777"};
 const origin=[44.16,1.89]; // display center used by Portail Papa; source computes distances
 const allowedBands=[5,10,20,30,40,50,60];
@@ -13,13 +13,13 @@ const visibleEvent=r=>!groups(r).includes("evenements")||arr(r.periods).some(p=>
 const validLocation=r=>Number.isFinite(r.location?.lat)&&Number.isFinite(r.location?.lon)&&Number.isFinite(r.location?.distanceKm)&&r.location.distanceKm>=0;
 function selectRecords(records,{radius,active,query="",favorites=null,sort="near"}){
  const terms=fold(query).trim().split(/\s+/).filter(Boolean);
- return records.filter(r=>validLocation(r)&&r.location.distanceKm<=radius&&groups(r).some(g=>active.has(g))&&visibleEvent(r)&&terms.every(t=>fold(r.label).includes(t))&&(!favorites||favorites.has(r.id))).sort((a,b)=>sort==="az"?a.label.localeCompare(b.label,"fr"):sort==="far"?b.location.distanceKm-a.location.distanceKm:a.location.distanceKm-b.location.distanceKm);
+ return records.filter(r=>!groups(r).includes("hebergements")&&validLocation(r)&&r.location.distanceKm<=radius&&groups(r).some(g=>active.has(g))&&visibleEvent(r)&&terms.every(t=>fold(r.label).includes(t))&&(!favorites||favorites.has(r.id))).sort((a,b)=>sort==="az"?a.label.localeCompare(b.label,"fr"):sort==="far"?b.location.distanceKm-a.location.distanceKm:a.location.distanceKm-b.location.distanceKm);
 }
 const $=id=>document.getElementById(id);
 const el=(tag,txt="",cls="")=>{const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n};
 const key="jalberterie-livret:tourisme:favorites:v1";
 function readFav(){try{return new Set(arr(JSON.parse(localStorage.getItem(key)||"[]")).filter(x=>typeof x==="string"))}catch{return new Set()}}
-let fav=readFav(),onlyFav=false,active=new Set(Object.keys(labels).filter(g=>!["hebergements","services","autres"].includes(g))),records=[],view="map",limit=40,epoch=0,detailEpoch=0,map=null,markers=null,filtered=[],manifest=null,currentRoot="",loading=false;
+let fav=readFav(),onlyFav=false,active=new Set(Object.keys(labels).filter(g=>!["services","autres"].includes(g))),records=[],view="map",limit=40,epoch=0,detailEpoch=0,map=null,markers=null,filtered=[],manifest=null,currentRoot="",loading=false;
 let cache=new Map(),observer=null;
 const safeDetail=path=>typeof path==="string"&&/^details\/[a-z0-9-]+\.json$/i.test(path);
 async function getJSON(url){const response=await fetch(url,{signal:AbortSignal.timeout(15000),credentials:"omit"});if(!response.ok)throw Error("HTTP "+response.status);return response.json()}

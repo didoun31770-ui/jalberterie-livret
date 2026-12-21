@@ -31,7 +31,7 @@ async function load(){
   const bands=await Promise.all(m.bands.filter(b=>b.maxKm<=radius).map(b=>getJSON(root+b.file)));
   if(token!==epoch)return;
   if(!bands.every(Array.isArray))throw Error("Catalogue invalide");
-  records=[...new Map(bands.flat().filter(r=>r&&typeof r.id==="string"&&typeof r.label==="string"&&safeDetail(r.detail)).map(r=>[r.id,r])).values()];
+  records=[...new Map(bands.flat().filter(r=>r&&!groups(r).includes("hebergements")&&typeof r.id==="string"&&typeof r.label==="string"&&safeDetail(r.detail)).map(r=>[r.id,r])).values()];
   if(currentRoot!==root)cache.clear();currentRoot=root;manifest=m;loading=false;
   $("freshness").textContent=m.generated?"Export du "+new Date(m.generated).toLocaleDateString("fr-FR")+".":"";
   if(root!==roots[0])$("freshness").textContent+=" Source de secours.";

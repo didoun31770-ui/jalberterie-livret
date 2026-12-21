@@ -4,3 +4,5 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}header{fle
 
 /* JAL-LIV-016 : empêcher la compression des pistes de grille dans la zone défilante. */
 #results.resultgrid,#results.resultlist{grid-auto-rows:max-content;align-content:start;align-items:start;min-height:0;overflow-y:auto;overflow-x:hidden}.resultgrid .card,.resultlist .card{min-height:max-content;align-self:start}.resultgrid .open{display:block;height:auto}.resultgrid .thumb{width:100%;height:auto;aspect-ratio:4/3;min-height:0}.resultgrid .info{display:block;height:auto;min-height:48px}.resultlist .card{min-height:90px}
+
+.tourism-cluster,.tourism-pin{display:grid;place-items:center;width:100%;height:100%;border:2px solid white;border-radius:50%;color:white;box-shadow:0 1px 5px #0005;font:bold 13px Arial,sans-serif}.tourism-pin{font-size:15px}.tourism-marker{background:transparent;border:0}
